@@ -1,0 +1,27 @@
+[project]
+name = "my-python"
+version = "0.1.0"
+description = "Learning Python step by step, coming from Java"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.20",
+    "pytest>=9.0",
+    "ruff>=0.15",
+]
+
+[tool.pytest.ini_options]
+# Each step has its own exercises.py/test_exercises.py; importlib mode allows the repeated names.
+addopts = "--import-mode=importlib"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+explicit_package_bases = true
