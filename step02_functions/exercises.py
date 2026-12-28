@@ -20,7 +20,7 @@ def clean_tags(tags: list[str]) -> list[str]:
 
     clean_tags([" VIP ", "", "New"]) -> ["vip", "new"]
     """
-    raise NotImplementedError
+    return [tag.lower().strip() for tag in tags if tag.strip()]
 
 
 def score_map(results: list[tuple[str, float]]) -> dict[str, float]:
@@ -28,8 +28,7 @@ def score_map(results: list[tuple[str, float]]) -> dict[str, float]:
 
     score_map([("doc-1", 0.9), ("doc-2", 0.0)]) -> {"doc-1": 0.9}
     """
-    raise NotImplementedError
-
+    return {key:value for key, value in results if value > 0}
 
 def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:
     """Exercise 3: return a NEW list with tag at the end; the list passed in must not change.
@@ -37,7 +36,9 @@ def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:
     add_tag("vip") -> ["vip"]
     add_tag("vip", ["new"]) -> ["new", "vip"]
     """
-    raise NotImplementedError
+    if tags is None:
+        tags = []
+    return [*tags, tag]
 
 
 def top_ids(results: list[tuple[str, float]], *, limit: int = 3) -> list[str]:
@@ -45,8 +46,8 @@ def top_ids(results: list[tuple[str, float]], *, limit: int = 3) -> list[str]:
 
     top_ids([("a", 0.2), ("b", 0.9), ("c", 0.5)], limit=2) -> ["b", "c"]
     """
-    raise NotImplementedError
-
+    ordered = sorted(results, key=lambda result: result[1], reverse=True)
+    return [doc_id for doc_id, _ in ordered[:limit]]
 
 def build_id(*parts: str, separator: str = "-") -> str:
     """Exercise 5: join the parts that are not empty.
@@ -54,7 +55,8 @@ def build_id(*parts: str, separator: str = "-") -> str:
     build_id("vs", "", "1") -> "vs-1"
     build_id("vs", "1", separator="_") -> "vs_1"
     """
-    raise NotImplementedError
+    new_list = [s for s in parts if s != ""]
+    return separator.join(new_list)
 
 
 def drop_none(**fields: object) -> dict[str, object]:
@@ -62,4 +64,10 @@ def drop_none(**fields: object) -> dict[str, object]:
 
     drop_none(name="An", age=None, score=0) -> {"name": "An", "score": 0}
     """
-    raise NotImplementedError
+    return {key:value for key, value in fields.items() if value is not None}
+    #results: dict[str, object] = {}
+    #for key, value in fields.items():
+    #    if value is None:
+    #        continue
+    #    results[key] = value
+    #return results
